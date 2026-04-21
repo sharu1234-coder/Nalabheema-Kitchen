@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nalabheema Kitchen | Family Restaurant · Kothapet, Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --saffron:#E8821A;
+  --saffron-dark:#b8610e;
+  --saffron-light:#fdf0e0;
+  --cream:#FDF8F2;
+  --brown:#3d1f0a;
+  --brown2:#6b3a1f;
+  --text:#2a1505;
+  --text2:#6b4c2e;
+  --text3:#a07850;
+  --border:#e8d5bc;
+  --white:#fff;
+  --green:#2e7d32;
+  --red:#c62828;
+  --r:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--saffron);border-radius:3px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.9rem 3rem;
+  background:rgba(253,248,242,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 2px 24px rgba(61,31,10,0.1)}
+.logo{
+  display:flex;align-items:center;gap:0.75rem;
+}
+.logo-icon{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--saffron);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:700;color:var(--brown);
+  line-height:1.1;
+}
+.logo-text span{display:block;font-size:0.72rem;font-family:'Outfit',sans-serif;font-weight:400;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.88rem;font-weight:500;letter-spacing:0.3px;transition:color 0.2s}
+.nav-links a:hover{color:var(--saffron)}
+.nav-actions{display:flex;align-items:center;gap:0.75rem}
+.nav-hours{font-size:0.78rem;color:var(--text3);font-weight:500}
+.btn-call{
+  background:var(--saffron);color:#fff;
+  padding:0.5rem 1.25rem;border-radius:8px;
+  text-decoration:none;font-size:0.85rem;font-weight:600;
+  transition:background 0.2s,transform 0.15s;
+  white-space:nowrap;
+}
+.btn-call:hover{background:var(--saffron-dark);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--brown);border-radius:2px;transition:all 0.3s}
+.mobile-menu{
+  display:none;
+  position:fixed;top:70px;left:0;right:0;z-index:199;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:1.5rem 2rem;
+  flex-direction:column;gap:1rem;
+  box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text);text-decoration:none;font-size:1rem;font-weight:500;padding:0.5rem 0;border-bottom:1px solid var(--border)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:8rem 3rem 4rem;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 50%, rgba(232,130,26,0.08) 0%, transparent 65%),
+    var(--cream);
+}
+.hero-bg-pattern{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle, rgba(232,130,26,0.06) 1px, transparent 1px);
+  background-size:30px 30px;
+  pointer-events:none;
+}
+.hero-content{max-width:600px;position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(232,130,26,0.1);
+  border:1px solid rgba(232,130,26,0.25);
+  color:var(--saffron-dark);
+  font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+  padding:0.35rem 0.9rem;border-radius:100px;
+  margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,7vw,6rem);
+  font-weight:700;line-height:1.0;
+  color:var(--brown);
+  margin-bottom:0.35rem;
+}
+.hero h1 .orange{color:var(--saffron)}
+.hero-telugu{
+  font-size:1.5rem;color:var(--text3);
+  font-family:'Cormorant Garamond',serif;
+  margin-bottom:1.25rem;
+  font-style:italic;
+}
+.hero-desc{
+  font-size:1rem;color:var(--text2);line-height:1.75;
+  margin-bottom:0.75rem;
+  max-width:480px;
+}
+.hero-addr{font-size:0.85rem;color:var(--text3);margin-bottom:2rem}
+.hero-btns{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-primary{
+  background:var(--saffron);color:#fff;
+  padding:0.85rem 2rem;border-radius:10px;
+  text-decoration:none;font-weight:600;font-size:0.95rem;
+  transition:background 0.2s,transform 0.15s;
+  display:inline-block;
+}
+.btn-primary:hover{background:var(--saffron-dark);transform:translateY(-2px)}
+.btn-secondary{
+  border:1.5px solid var(--saffron);color:var(--saffron);
+  padding:0.85rem 2rem;border-radius:10px;
+  text-decoration:none;font-weight:600;font-size:0.95rem;
+  transition:all 0.2s;
+  display:inline-block;
+}
+.btn-secondary:hover{background:var(--saffron);color:#fff}
+.hero-stats{
+  display:flex;gap:2.5rem;flex-wrap:wrap;
+  padding-top:2.5rem;
+  border-top:1px solid var(--border);
+}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:700;color:var(--saffron);line-height:1;
+}
+.stat-label{font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+.hero-img-side{
+  position:absolute;right:0;top:0;bottom:0;width:42%;
+  background:
+    linear-gradient(135deg, rgba(232,130,26,0.07) 0%, rgba(232,130,26,0.02) 100%);
+  border-left:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.food-illustration{
+  font-size:9rem;opacity:0.15;
+  animation:float 4s ease-in-out infinite;
+  user-select:none;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.open-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(46,125,50,0.1);border:1px solid rgba(46,125,50,0.25);
+  color:var(--green);font-size:0.78rem;font-weight:600;
+  padding:0.25rem 0.6rem;border-radius:100px;
+  margin-left:0.5rem;
+}
+.open-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* TIMING BAR */
+.timing-bar{
+  background:var(--brown);color:var(--cream);
+  text-align:center;padding:0.7rem 1rem;
+  font-size:0.85rem;font-weight:500;
+  letter-spacing:0.5px;
+}
+.timing-bar strong{color:var(--saffron)}
+
+/* SECTION */
+section{padding:5rem 3rem}
+.container{max-width:1140px;margin:0 auto}
+.section-label{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:0.6rem}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,2.8rem);
+  font-weight:700;color:var(--brown);
+  line-height:1.15;margin-bottom:0.75rem;
+}
+.section-desc{color:var(--text2);font-size:0.95rem;line-height:1.75;max-width:520px}
+
+/* MENU */
+#menu{background:#fff}
+.menu-header{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.tab-scroll{overflow-x:auto;padding-bottom:4px}
+.tabs{
+  display:flex;gap:0.4rem;
+  width:max-content;
+  padding:0.5rem;
+  background:var(--saffron-light);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.tab{
+  background:transparent;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:0.82rem;font-weight:500;
+  color:var(--text2);padding:0.45rem 1rem;border-radius:8px;
+  transition:all 0.2s;white-space:nowrap;
+}
+.tab.active,.tab:hover{background:var(--saffron);color:#fff}
+.menu-panels{margin-top:1.5rem}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
+.menu-category{margin-bottom:2rem}
+.cat-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:700;color:var(--brown);
+  border-left:4px solid var(--saffron);
+  padding-left:0.75rem;margin-bottom:1rem;
+}
+.items-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:0.75rem;
+}
+.item{
+  background:var(--cream);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:0.9rem 1.1rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:0.5rem;
+  transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s;
+}
+.item:hover{border-color:var(--saffron);box-shadow:0 4px 16px rgba(232,130,26,0.1);transform:translateY(-1px)}
+.item-left{display:flex;align-items:flex-start;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.dot.v{background:var(--green);box-shadow:0 0 0 1.5px rgba(46,125,50,0.25)}
+.dot.nv{background:var(--red);box-shadow:0 0 0 1.5px rgba(198,40,40,0.25)}
+.dot.egg{background:#f57f17;box-shadow:0 0 0 1.5px rgba(245,127,23,0.25)}
+.item-name{font-size:0.9rem;font-weight:500;color:var(--text);line-height:1.3}
+.item-sub{font-size:0.75rem;color:var(--text3);margin-top:1px}
+.item-price{
+  text-align:right;white-space:nowrap;flex-shrink:0;
+}
+.price-main{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--saffron)}
+.price-note{font-size:0.72rem;color:var(--text3)}
+
+/* FEATURES */
+#about{background:var(--cream)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem;margin-top:2.5rem}
+.feat{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r);
+  padding:1.5rem;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.feat:hover{border-color:var(--saffron);box-shadow:0 4px 20px rgba(232,130,26,0.09)}
+.feat-icon{font-size:1.75rem;margin-bottom:0.75rem}
+.feat-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--brown);margin-bottom:0.4rem}
+.feat-text{font-size:0.85rem;color:var(--text2);line-height:1.65}
+
+/* CONTACT */
+#contact{background:#fff}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2.5rem}
+.info-list{display:flex;flex-direction:column;gap:1.25rem}
+/*.info-item{}*/
+.info-label{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:0.3rem}
+.info-val{font-size:0.97rem;color:var(--text);font-weight:500;line-height:1.5}
+.info-val a{color:var(--text);text-decoration:none}
+.info-val a:hover{color:var(--saffron)}
+.map-wrap{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;height:340px;
+}
+.map-wrap iframe{width:100%;height:100%;border:none}
+
+/* FOOTER */
+footer{
+  background:var(--brown);color:rgba(253,248,242,0.75);
+  padding:2.5rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:700;color:var(--cream);
+}
+.footer-brand small{display:block;font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:400;color:rgba(253,248,242,0.5);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.footer-copy{font-size:0.8rem}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0.9rem 1.5rem}
+  .nav-links{display:none}
+  .nav-hours{display:none}
+  .hamburger{display:flex}
+  .hero{padding:6rem 1.5rem 3rem}
+  .hero-img-side{display:none}
+  section{padding:4rem 1.5rem}
+  .contact-wrap{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center;padding:2rem 1.5rem}
+  .timing-bar{font-size:0.78rem}
+}
+@media(max-width:600px){
+  .hero-stats{gap:1.5rem}
+  .hero-btns{flex-direction:column}
+  .btn-primary,.btn-secondary{text-align:center}
+  .items-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){
+  .feat-grid{grid-template-columns:1fr}
+}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- TIMING BAR -->
+<div class="timing-bar">
+  🕖 <strong>Tiffins:</strong> 7:00 AM – 12:30 PM &nbsp;&nbsp;|&nbsp;&nbsp; 🍽 <strong>Lunch & Dinner:</strong> 12:30 PM – 11:00 PM
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">Nalabheema Kitchen<span>Family Restaurant · Kothapet</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span class="nav-hours">Open 7 AM – 11 PM</span>
+    <a href="tel:09550352368" class="btn-call">📞 Call Now</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#about" onclick="toggleMenu()">About Us</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:09550352368" style="color:var(--saffron);font-weight:600">📞 09550352368</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ 4.0 · 1,240 Reviews on Google</div>
+    <h1>Nalabheema<br><span class="orange">Kitchen</span></h1>
+    <p class="hero-telugu">నలభీమ కిచెన్ — ప్రామిత్ రెస్టారెంట్</p>
+    <p class="hero-desc">Hyderabad's favourite family restaurant serving authentic South Indian Tiffins, Indo-Chinese, Tandoori, Biryani, Curries &amp; more — all under one roof.</p>
+    <p class="hero-addr">📍 Sai Leela Apartments, Road No. 2, Alkapuri, Kothapet, Hyderabad
+      <span class="open-badge"><span class="open-dot"></span>Open Today</span>
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore Full Menu</a>
+      <a href="tel:09550352368" class="btn-secondary">📞 09550352368</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">4.0★</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat"><div class="stat-num">1,240</div><div class="stat-label">Reviews</div></div>
+      <div class="stat"><div class="stat-num">₹1–200</div><div class="stat-label">Price Range</div></div>
+      <div class="stat"><div class="stat-num">300+</div><div class="stat-label">Menu Items</div></div>
+    </div>
+  </div>
+  <div class="hero-img-side">
+    <div class="food-illustration">🍛</div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <p class="section-label">What We Serve</p>
+    <h2 class="section-title">Our Full Menu</h2>
+    <p class="section-desc">From morning tiffins to late-night curries — freshly made, generously served.</p>
+
+    <div class="tab-scroll" style="margin-top:2rem">
+      <div class="tabs">
+        <button class="tab active" onclick="showPanel('tiffins',this)">🍽 Tiffins</button>
+        <button class="tab" onclick="showPanel('soups',this)">🍜 Soups & Starters</button>
+        <button class="tab" onclick="showPanel('kebabs',this)">🍢 Kebabs & Tandoori</button>
+        <button class="tab" onclick="showPanel('curries',this)">🥘 Curries</button>
+        <button class="tab" onclick="showPanel('rice',this)">🍚 Rice & Noodles</button>
+        <button class="tab" onclick="showPanel('biryani',this)">🫕 Biryani & More</button>
+        <button class="tab" onclick="showPanel('drinks',this)">🥤 Drinks & Desserts</button>
+      </div>
+    </div>
+
+    <div class="menu-panels">
+
+      <!-- TIFFINS -->
+      <div class="menu-panel active" id="panel-tiffins">
+        <div style="font-size:0.82rem;color:var(--text3);margin-bottom:1.25rem">⏰ Available 7:00 AM – 12:30 PM &amp; 6:00 PM – 11:00 PM</div>
+        <div class="menu-category">
+          <div class="cat-title">Tiffins</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Idly</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Wada</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Mysore Bajji</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Puri</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Masala Dosa</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Utappam</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Set Dosa</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Plain Rawa Dosa</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Onion Rawa Dosa</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Ragi Dosa</div></div></div><div class="item-price"><span class="price-main">₹50</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Pesarattu</div></div></div><div class="item-price"><span class="price-main">₹50</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Butter Paneer Cheese Dosa</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Karam Dosa</div></div></div><div class="item-price"><span class="price-main">₹50</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Schezwan Dosa</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Schezwan Dosa</div></div></div><div class="item-price"><span class="price-main">₹90</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Ghee Karam Dosa</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tamota Dosa</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tamota Cheese Dosa</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tamota Paneer Dosa</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Idly Special</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Sambar Idly</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Butter Idly</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tawa Idly</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Fried Idly</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Ghee Karam Idly</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">2 Idly + 1 Wada</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">2 Idly + 2 Bajji</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">2 Bajji + 1 Wada</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Wada / Mysore Bajji / Pesarattu Special</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Sambar Wada</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tawa Wada</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tawa Paneer Wada</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tawa Cheese Wada</div></div></div><div class="item-price"><span class="price-main">₹110</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tawa Mysore Bajji</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Tawa Bajji</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Cheese Mysore Bajji</div></div></div><div class="item-price"><span class="price-main">₹110</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Masala Pesarattu</div></div></div><div class="item-price"><span class="price-main">₹50</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Onion Pesarattu</div></div></div><div class="item-price"><span class="price-main">₹50</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Onion Masala Pesarattu</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Pesarattu</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Ghee Karam Pesarattu</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Butter Pesarattu</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Dosa Special</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Plain Dosa</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Onion Dosa</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Onion Masala Dosa</div></div></div><div class="item-price"><span class="price-main">₹50</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Upma Dosa</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Dosa</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Butter Dosa</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Butter Dosa</div></div></div><div class="item-price"><span class="price-main">₹90</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Cheese Dosa</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Butter Cheese Dosa</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Ragi Dosa Special</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Masala Ragi</div></div></div><div class="item-price"><span class="price-main">₹50</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Onion Ragi</div></div></div><div class="item-price"><span class="price-main">₹50</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Onion Masala Ragi</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Ragi</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Ghee Karam Ragi</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Butter Ragi</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOUPS & STARTERS -->
+      <div class="menu-panel" id="panel-soups">
+        <div class="menu-category">
+          <div class="cat-title">Veg Soups</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Tomato Soup</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Corn Soup</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Hot N Sour Soup</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Manchow Soup</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Non-Veg Soups</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Corn Soup</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Hot n Sour Soup</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Manchow Soup</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Meat Ball Soup</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Egg Drop Soup</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Cream of Chicken Soup</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Mutton Paya Soup</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Salads</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Green Salad</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Fresh Veg Cut Salad</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Veg Starters</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Manchurian</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Crispy Veg</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Bullets</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Lollipop</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Shangrila</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Spring Rolls</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Shanghai Rolls</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Aloo 65</div></div></div><div class="item-price"><span class="price-main">₹130</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Gobi 65</div></div></div><div class="item-price"><span class="price-main">₹130</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Gobi Manchurian</div></div></div><div class="item-price"><span class="price-main">₹130</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Corn Cornal</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Manchurian Dry</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Chilly Paneer</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Ginger Paneer</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer 65</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Manchurian Wet</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Dragon Paneer</div></div></div><div class="item-price"><span class="price-main">₹170</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Majestic</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Babycorn Chilly</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Babycorn Majestic</div></div></div><div class="item-price"><span class="price-main">₹180</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Babycorn Golden Fry</div></div></div><div class="item-price"><span class="price-main">₹180</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Babycorn 65</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Mushroom Chilly / Ginger / 65</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Egg Starters</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Manchurian</div></div></div><div class="item-price"><span class="price-main">₹170</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg 65</div></div></div><div class="item-price"><span class="price-main">₹170</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Chilly</div></div></div><div class="item-price"><span class="price-main">₹170</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Ginger</div></div></div><div class="item-price"><span class="price-main">₹180</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Omlet</div></div></div><div class="item-price"><span class="price-main">₹70</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Boiled Eggs (2)</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Non-Veg Starters</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Chilly Dry / Wet</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Ginger Dry / Wet</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Manchurian Dry / Wet</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Schezwan Dry / Wet</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken 65</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken 555</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Pepper Chicken</div></div></div><div class="item-price"><span class="price-main">₹230</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Popcorn</div></div></div><div class="item-price"><span class="price-main">₹230</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Dragon Chicken</div></div></div><div class="item-price"><span class="price-main">₹230</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Majestic</div></div></div><div class="item-price"><span class="price-main">₹250</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Drumsticks (6 Pcs)</div></div></div><div class="item-price"><span class="price-main">₹250</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Lollipops (6 Pcs)</div></div></div><div class="item-price"><span class="price-main">₹250</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Sea Food Starters (Fish &amp; Prawns)</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Fish Chilly / Ginger / Manchurian Dry/Wet</div></div></div><div class="item-price"><span class="price-main">₹250</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Fish Finger</div></div></div><div class="item-price"><span class="price-main">₹280</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Apollo Fish</div></div></div><div class="item-price"><span class="price-main">₹280</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Spicy Fried Fish</div></div></div><div class="item-price"><span class="price-main">₹280</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Loose Prawns</div></div></div><div class="item-price"><span class="price-main">₹260</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Prawns Chilly / Ginger / Manchurian Dry/Wet</div></div></div><div class="item-price"><span class="price-main">₹250</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Pepper Prawns / Prawns Fry</div></div></div><div class="item-price"><span class="price-main">₹250</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Mutton Starters</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Mutton 65 Dry</div></div></div><div class="item-price"><span class="price-main">₹370</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Mutton Chilly Dry</div></div></div><div class="item-price"><span class="price-main">₹370</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Mutton Manchurian Dry</div></div></div><div class="item-price"><span class="price-main">₹370</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Spicy Fried Mutton</div></div></div><div class="item-price"><span class="price-main">₹370</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Spicy Sez Mutton</div></div></div><div class="item-price"><span class="price-main">₹370</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Mutton Ginger</div></div></div><div class="item-price"><span class="price-main">₹370</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Mutton Kaju</div></div></div><div class="item-price"><span class="price-main">₹370</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Mutton Kali Mirchi</div></div></div><div class="item-price"><span class="price-main">₹370</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEBABS & TANDOORI -->
+      <div class="menu-panel" id="panel-kebabs">
+        <div class="menu-category">
+          <div class="cat-title">Tandoori Veg Kebabs</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Hara Bara Kebab</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Seekh Kebab</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Seekh Kebab</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Achari Paneer Tikka</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Malai Paneer Tikka</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Tikka</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Kebabs (8pc)</div><div class="item-sub">Paneer / Garlic Paneer / Malai / Chilli Paneer Tikka</div></div></div><div class="item-price"><span class="price-main">₹180</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Tandoori Non-Veg Kebabs</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Green Chilly Chicken Kebab</div></div></div><div class="item-price"><span class="price-main">₹240</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Reshmi Kebab</div></div></div><div class="item-price"><span class="price-main">₹290</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Kali Mirchi Kebab</div></div></div><div class="item-price"><span class="price-main">₹240</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Tikka</div></div></div><div class="item-price"><span class="price-main">₹240</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Malai Tikka</div></div></div><div class="item-price"><span class="price-main">₹240</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Pahadi Tikka</div></div></div><div class="item-price"><span class="price-main">₹240</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Garlic Tikka</div></div></div><div class="item-price"><span class="price-main">₹240</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Tandoori Chicken Full</div></div></div><div class="item-price"><span class="price-main">₹450</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Tandoori Chicken Half</div></div></div><div class="item-price"><span class="price-main">₹230</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Tangdi Kebab Full</div></div></div><div class="item-price"><span class="price-main">₹350</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Tangdi Kebab Half</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Fish Tikka (8pc)</div></div></div><div class="item-price"><span class="price-main">₹240</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Fish Tikka (8pc)</div></div></div><div class="item-price"><span class="price-main">₹190</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Prawns Tikka (8pc)</div></div></div><div class="item-price"><span class="price-main">₹190</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CURRIES -->
+      <div class="menu-panel" id="panel-curries">
+        <div class="menu-category">
+          <div class="cat-title">Veg Curries (300g)</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Dal Tadka / Dal Fry</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Nalabheema Spl. Veg Curry</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Chatpat / Kadai Veg / Kadai Mushroom</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Aloo Gobi / Aloo Capsicum Masala</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Kholapuri / Veg Angara</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Methi Chaman / Baby Corn Masala</div></div></div><div class="item-price"><span class="price-main">₹200–220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Mushroom Masala / Paneer Butter Masala</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Chatpat / Palak Paneer / Kadai Paneer</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Tikka Masala / Veg Kofta Curry</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Kaju Paneer / Kaju Masala / Kaju Curry</div></div></div><div class="item-price"><span class="price-main">₹280</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Egg Curries</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Curry</div></div></div><div class="item-price"><span class="price-main">₹170</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Masala</div></div></div><div class="item-price"><span class="price-main">₹180</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Bhurji</div></div></div><div class="item-price"><span class="price-main">₹170</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Nalabheema Spl. Egg Curry</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Chicken Curries (BL)</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Nalabheema Spl. Chicken Curry (BL)</div></div></div><div class="item-price"><span class="price-main">₹300</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Butter Chicken / Chicken Chatpat / Kadai Chicken / Kholapuri</div></div></div><div class="item-price"><span class="price-main">₹270</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Tikka Masala (BL)</div></div></div><div class="item-price"><span class="price-main">₹330</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Hyd / Afghani / Methi / Andhra / Telangana Chicken Curry</div></div></div><div class="item-price"><span class="price-main">₹270</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Chicken Curries (Bone)</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Kadai / Dum Ka / Afghani / Andhra / Telangana Chicken</div></div></div><div class="item-price"><span class="price-main">₹250</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Punjabi Chicken (Bone)</div></div></div><div class="item-price"><span class="price-main">₹280</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RICE & NOODLES -->
+      <div class="menu-panel" id="panel-rice">
+        <div class="menu-category">
+          <div class="cat-title">Veg Fried Rice</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Schezwan Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Manchurian Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Manchurian Schezwan F/R</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Schezwan Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹140</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Gobi Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹110</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Baby Corn / Mushroom Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹110</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Kaju / Jeera Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹130–100</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Non-Veg Fried Rice</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹90</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Double Egg Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹110</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Schezwan / Double Egg Schezwan Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹100–120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹110</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Schezwan Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹130</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Manchurian Fried Rice</div></div></div><div class="item-price"><span class="price-main">₹170</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Manchurian Schezwan F/R</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Veg Noodles</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Noodles</div></div></div><div class="item-price"><span class="price-main">₹80</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Schezwan Noodles</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Manchurian Noodles</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Manchurian Schezwan Noodles</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Noodles</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Schezwan Noodles</div></div></div><div class="item-price"><span class="price-main">₹140</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Gobi / Baby Corn / Mushroom Noodles</div></div></div><div class="item-price"><span class="price-main">₹110–130</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Non-Veg Noodles</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Noodles</div></div></div><div class="item-price"><span class="price-main">₹90</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Noodles</div></div></div><div class="item-price"><span class="price-main">₹110</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Schezwan / Manchurian Noodles</div></div></div><div class="item-price"><span class="price-main">₹130–170</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIRYANI & MORE -->
+      <div class="menu-panel" id="panel-biryani">
+        <div class="menu-category">
+          <div class="cat-title">Biryanis (Veg)</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Biryani</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Biryani</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Mushroom Biryani</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Kaju Biryani</div></div></div><div class="item-price"><span class="price-main">₹180</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Biryanis (Non-Veg)</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot egg"></span><div><div class="item-name">Egg Biryani</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Biryani (Single)</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Biryani (Full)</div></div></div><div class="item-price"><span class="price-main">₹250</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Tangdi Biryani</div></div></div><div class="item-price"><span class="price-main">₹180</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Tikka Biryani</div></div></div><div class="item-price"><span class="price-main">₹230</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken 65 Biryani</div></div></div><div class="item-price"><span class="price-main">₹200</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Fish Biryani / Prawns Biryani</div></div></div><div class="item-price"><span class="price-main">₹190</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Pulav</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Veg Pulav</div></div></div><div class="item-price"><span class="price-main">₹130</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Pulav</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Mushroom Pulav</div></div></div><div class="item-price"><span class="price-main">₹160</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Curd Rice</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Sambar Rice</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Shawarma (Veg)</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Shawarma</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Cheese Shawarma</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Butter Shawarma</div></div></div><div class="item-price"><span class="price-main">₹140</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paneer Butter Cheese Shawarma</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Shawarma (Non-Veg)</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Shawarma (without Salad)</div></div></div><div class="item-price"><span class="price-main">₹120</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">BBQ Shawarma</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Butter Chicken Shawarma</div></div></div><div class="item-price"><span class="price-main">₹150</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Cheese / Butter Cheese Chicken Shawarma</div></div></div><div class="item-price"><span class="price-main">₹150–170</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot nv"></span><div><div class="item-name">Chicken Tikka Shawarma</div></div></div><div class="item-price"><span class="price-main">₹220</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Chapati / Paratha</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Chapati (1pc, min 2pc)</div></div></div><div class="item-price"><span class="price-main">₹10</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Pulka (1pc, min 5pc)</div></div></div><div class="item-price"><span class="price-main">₹15</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paratha (1pc, min 2pc)</div></div></div><div class="item-price"><span class="price-main">₹20</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Chapati (2pcs with Curry)</div></div></div><div class="item-price"><span class="price-main">₹40</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Paratha (2pcs with Curry)</div></div></div><div class="item-price"><span class="price-main">₹60</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS & DESSERTS -->
+      <div class="menu-panel" id="panel-drinks">
+        <div class="menu-category">
+          <div class="cat-title">Cool Drinks</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Mineral Water Bottle 1Lt</div></div></div><div class="item-price"><span class="price-main">₹20</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Thumbs Up</div></div></div><div class="item-price"><span class="price-main">₹20</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Sprite</div></div></div><div class="item-price"><span class="price-main">₹20</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Coke</div></div></div><div class="item-price"><span class="price-main">₹20</span></div></div>
+          </div>
+        </div>
+        <div class="menu-category">
+          <div class="cat-title">Desserts</div>
+          <div class="items-grid">
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Gulab Jamun</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Double ka Meetha</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+            <div class="item"><div class="item-left"><span class="dot v"></span><div><div class="item-name">Carrot Halwa</div></div></div><div class="item-price"><span class="price-main">₹100</span></div></div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1.25rem;background:var(--saffron-light);border:1px solid var(--border);border-radius:10px;font-size:0.88rem;color:var(--text2)">
+          ⏱ <strong>Minimum Order Time: 20 minutes</strong> — All dishes are freshly prepared to order.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Why Hyderabad Loves Us</h2>
+    <p class="section-desc">A family restaurant with heart — serving authentic flavours from morning tiffins to midnight biryanis, all made fresh daily.</p>
+    <div class="feat-grid" style="margin-top:2.5rem">
+      <div class="feat reveal"><div class="feat-icon">🍳</div><div class="feat-title">Morning Tiffins</div><div class="feat-text">Start your day right with fresh idly, dosa, pesarattu, and more — served piping hot from 7 AM.</div></div>
+      <div class="feat reveal"><div class="feat-icon">🥘</div><div class="feat-title">Authentic Curries</div><div class="feat-text">Rich, flavourful curries made with traditional recipes. Veg, egg, chicken, fish &amp; mutton options.</div></div>
+      <div class="feat reveal"><div class="feat-icon">🍢</div><div class="feat-title">Live Tandoor</div><div class="feat-text">Tandoori kebabs, tikkas, and rotis straight from our clay oven — smoky, juicy, unforgettable.</div></div>
+      <div class="feat reveal"><div class="feat-icon">🫕</div><div class="feat-title">Hyderabadi Biryani</div><div class="feat-text">Fragrant, long-grain biryani in over 10 varieties — single, full, or special tangdi style.</div></div>
+      <div class="feat reveal"><div class="feat-icon">👨‍👩‍👧</div><div class="feat-title">Family Friendly</div><div class="feat-text">Dine in, takeaway, or delivery. A welcoming space for families, friends, and solo diners alike.</div></div>
+      <div class="feat reveal"><div class="feat-icon">⭐</div><div class="feat-title">4.0★ Rated</div><div class="feat-text">Over 1,240 Google reviews from happy customers who keep coming back for more.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Visit Nalabheema Kitchen</h2>
+    <p class="section-desc">We're located in Alkapuri, Kothapet — easy to find, even easier to love.</p>
+    <div class="contact-wrap">
+      <div class="info-list">
+        <div class="info-item"><div class="info-label">Address</div><div class="info-val">Sai Leela Apartments, Door No., Road No. 2,<br>Alkapuri, Kothapet, Hyderabad – 500102</div></div>
+        <div class="info-item"><div class="info-label">Phone</div><div class="info-val"><a href="tel:09550352368">095503 52368</a></div></div>
+        <div class="info-item"><div class="info-label">Tiffin Hours</div><div class="info-val">7:00 AM – 12:30 PM &amp; 6:00 PM – 11:00 PM</div></div>
+        <div class="info-item"><div class="info-label">Lunch / Dinner</div><div class="info-val">12:30 PM – 11:00 PM</div></div>
+        <div class="info-item"><div class="info-label">Services</div><div class="info-val">Dine-in · Takeaway · No-contact Delivery</div></div>
+        <div class="info-item"><div class="info-label">Price Range</div><div class="info-val">₹1 – ₹200 per person</div></div>
+        <a href="tel:09550352368" class="btn-primary" style="margin-top:0.5rem;text-align:center;display:inline-block">📞 Call to Order</a>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps?q=Sai+Leela+Apartments,+Road+No+2,+Alkapuri,+Kothapet,+Hyderabad+500102&output=embed" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-brand">Nalabheema Kitchen<small>Family Restaurant · Kothapet, Hyderabad</small></div>
+  </div>
+  <div class="footer-copy">© 2026 Nalabheema Kitchen · All rights reserved</div>
+</footer>
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
